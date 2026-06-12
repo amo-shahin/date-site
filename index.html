@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Date</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/persian-datepicker@1.2.0/dist/css/persian-datepicker.min.css">
+
+<link href="https://cdn.jsdelivr.net/npm/vazirmatn@33.003/Vazirmatn-font-face.css" rel="stylesheet">
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/persian-date@1.1.0/dist/persian-date.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/persian-datepicker@1.2.0/dist/js/persian-datepicker.min.js"></script>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:"Vazirmatn", sans-serif;
+overflow:hidden;
+color:white;
+
+background:linear-gradient(-45deg,#0f2027,#203a43,#2c5364,#3a1c71,#d76d77,#ffaf7b);
+background-size:400% 400%;
+animation:bg 18s ease infinite;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+.card{
+width:420px;
+max-width:90%;
+padding:60px;
+border-radius:35px;
+background:rgba(255,255,255,0.12);
+backdrop-filter:blur(50px);
+border:1px solid rgba(255,255,255,0.25);
+text-align:center;
+position:relative;
+box-shadow:0 20px 60px rgba(0,0,0,0.35);
+transition:0.4s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.page{display:none}
+.page.active{display:block}
+
+h1{
+font-weight:700;
+}
+
+h2{
+font-weight:500;
+opacity:0.9;
+}
+
+button{
+padding:14px 32px;
+margin:12px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+font-size:15px;
+font-weight:600;
+transition:0.3s;
+color:white;
+font-family:"Vazirmatn", sans-serif;
+}
+
+#yes1,#yes2{
+background:linear-gradient(135deg,#00f5a0,#00d9f5);
+box-shadow:0 10px 25px rgba(0,255,200,0.3);
+}
+
+#yes1:hover,#yes2:hover{
+transform:scale(1.12);
+box-shadow:0 15px 35px rgba(0,255,200,0.5);
+}
+
+#no1,#no2{
+position:absolute;
+background:linear-gradient(135deg,#ff416c,#ff4b2b);
+box-shadow:0 10px 25px rgba(255,50,50,0.4);
+}
+
+input,select{
+width:80%;
+padding:14px;
+border-radius:20px;
+border:none;
+margin-top:15px;
+font-family:"Vazirmatn", sans-serif;
+font-size:14px;
+background:white;
+color:#333;
+outline:none;
+}
+
+input::placeholder{
+color:#888;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+
+<div class="page active" id="page1">
+<h1>با من دیت میای خانم خوشگله؟ </h1>
+<button id="yes1" onclick="nextPage(2)">آره</button>
+<button id="no1">نه</button>
+</div>
+
+<div class="page" id="page2">
+<h1>یعنی شیر هم میخوری؟ 🥛</h1>
+<button id="yes2" onclick="nextPage(3)">آره</button>
+<button id="no2">نه</button>
+</div>
+
+<div class="page" id="page3">
+
+<h2>کجا بریم؟</h2>
+
+<select id="place">
+
+<option>کافه</option>
+<option>رستوران</option>
+<option>پارک</option>
+<option>سیب زمینی</option>
+<option>سینما </option>
+<option>تئاتر </option>
+<option>راه رفتن </option>
+<option>هایدا </option>
+<option>آب میوه </option>
+<option>سوخاری خروس </option>
+<option>بام تهران </option>
+<option>باگت </option>
+</select>
+
+<input id="date" placeholder="کی بریم؟">
+
+<br><br>
+
+<button onclick="checkForm()">انتخاب کردم</button>
+
+</div>
+
+<div class="page" id="page4">
+<h2>خیلی ممنونم از اعتماد و وقت شما</h2>
+<h1>شاهین اول 🥛</h1>
+</div>
+
+</div>
+
+<script>
+
+function nextPage(n){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"))
+document.getElementById("page"+n).classList.add("active")
+}
+
+function checkForm(){
+
+let place=document.getElementById("place").value
+let date=document.getElementById("date").value
+
+if(place==="" || date===""){
+alert("هنوز نگفتی کجا شیر بخوریم 🥹")
+return
+}
+
+let text="یه جواب جدید گرفتی 🥹\n\nمکان: "+place+"\nتاریخ: "+date
+
+fetch("https://api.telegram.org/8383759855:AAGSSlboqbsq-dB9NfC5slIqQr5NFoRlfmM/sendMessage",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+chat_id:"374763934",
+text:text
+})
+})
+
+nextPage(4)
+
+}
+
+$(document).ready(function(){
+$("#date").persianDatepicker({
+format:"YYYY/MM/DD",
+initialValue:false
+})
+})
+
+function move(btn){
+
+btn.addEventListener("mouseover",()=>{
+
+let card=document.getElementById("card")
+
+let cw=card.clientWidth
+let ch=card.clientHeight
+
+let bw=btn.offsetWidth
+let bh=btn.offsetHeight
+
+let x=Math.random()*(cw-bw)
+let y=Math.random()*(ch-bh)
+
+btn.style.left=x+"px"
+btn.style.top=y+"px"
+
+})
+
+}
+
+move(document.getElementById("no1"))
+move(document.getElementById("no2"))
+
+</script>
+
+</body>
+</html>
